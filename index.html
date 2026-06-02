@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacienda Las Colinas | Procesado por DIPRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0f0505;
+  --dark: #1a0808;
+  --red: #8b1a1a;
+  --red2: #b02020;
+  --red3: #c93030;
+  --cream: #f5ede0;
+  --cream2: #ede0cc;
+  --tan: #c4965a;
+  --tan2: #e8b87a;
+  --white: #fdf6ee;
+  --border: rgba(139,26,26,0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 3rem;
+  background: var(--black);
+  border-bottom: 3px solid var(--red);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 0.8rem;
+}
+
+.nav-pig {
+  width: 2.2rem; height: 2.2rem;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.nav-brand { line-height: 1; }
+.nav-brand span { display: block; font-size: 0.55rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--tan); font-weight: 600; }
+.nav-brand strong { font-family: 'Abril Fatface', serif; font-size: 1.1rem; color: var(--cream); letter-spacing: 0.03em; }
+
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  color: rgba(245,237,224,0.6); text-decoration: none;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--cream); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--black);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  padding-top: 4rem;
+}
+
+/* diagonal red slash */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -10%; right: 38%;
+  width: 6px; height: 120%;
+  background: var(--red);
+  transform: rotate(12deg);
+  opacity: 0.4;
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem 3rem 5rem 4rem;
+  position: relative; z-index: 2;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--red); color: var(--cream);
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase;
+  padding: 0.4rem 1rem; border-radius: 100px; width: fit-content;
+  margin-bottom: 2rem;
+  animation: fadeSlideUp 0.7s ease both;
+}
+
+.hero h1 {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  animation: fadeSlideUp 0.7s 0.1s ease both;
+}
+
+.hero h1 .accent { color: var(--tan2); display: block; }
+
+.hero-sub {
+  margin-top: 1.5rem;
+  font-size: 1rem; color: rgba(245,237,224,0.6);
+  line-height: 1.7; max-width: 38ch;
+  animation: fadeSlideUp 0.7s 0.2s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem;
+  animation: fadeSlideUp 0.7s 0.3s ease both;
+}
+
+.btn-solid {
+  background: var(--red); color: var(--cream); text-decoration: none;
+  padding: 0.9rem 2rem; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+  transition: background 0.25s, transform 0.2s;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-solid:hover { background: var(--red2); transform: translateY(-2px); }
+
+.btn-outline {
+  border: 2px solid rgba(245,237,224,0.3); color: rgba(245,237,224,0.7);
+  text-decoration: none; padding: 0.9rem 2rem; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+  transition: border-color 0.25s, color 0.25s;
+}
+.btn-outline:hover { border-color: var(--cream); color: var(--cream); }
+
+/* Hero stats pills */
+.hero-pills {
+  display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 3rem;
+  animation: fadeSlideUp 0.7s 0.4s ease both;
+}
+.pill {
+  background: rgba(245,237,224,0.07); border: 1px solid rgba(245,237,224,0.15);
+  color: rgba(245,237,224,0.7); border-radius: 100px;
+  padding: 0.4rem 1rem; font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.pill strong { color: var(--tan2); }
+
+/* Hero right — big pig illustration */
+.hero-right {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+.hero-right-glow {
+  position: absolute; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(139,26,26,0.4) 0%, transparent 70%);
+  border-radius: 50%; animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.1); opacity: 1; } }
+
+.big-pig-wrap {
+  position: relative; z-index: 2;
+  animation: floatPig 4s ease-in-out infinite;
+}
+
+@keyframes floatPig { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-18px); } }
+
+/* ── MARQUEE ── */
+.marquee-bar {
+  background: var(--red); padding: 0.65rem 0;
+  border-top: 2px solid rgba(255,255,255,0.15);
+  border-bottom: 2px solid rgba(255,255,255,0.15);
+  overflow: hidden; white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex; gap: 0; animation: roll 20s linear infinite;
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--cream); padding: 0 2rem;
+}
+.marquee-sep { color: var(--tan2); font-size: 1rem; }
+@keyframes roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── ABOUT ── */
+.about {
+  padding: 7rem 4rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  max-width: 1280px; margin: 0 auto; align-items: center;
+}
+
+.about-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 1rem;
+}
+.about-label::before { content: '🐷'; font-size: 0.9rem; }
+
+.about h2 {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.05; margin-bottom: 1.5rem; color: var(--black);
+}
+.about h2 em { color: var(--red); font-style: italic; }
+
+.about p { font-size: 0.9rem; line-height: 1.9; color: rgba(15,5,5,0.65); margin-bottom: 1rem; }
+
+.about-feats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.feat-box {
+  background: var(--black); border-radius: 12px; padding: 1.4rem;
+  position: relative; overflow: hidden;
+}
+.feat-box::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--red);
+}
+.feat-box-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.feat-box h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); margin-bottom: 0.2rem; }
+.feat-box p { font-size: 0.7rem; color: rgba(245,237,224,0.5); line-height: 1.5; }
+
+/* About visual */
+.about-visual { position: relative; }
+.about-card {
+  background: var(--black); border-radius: 20px; padding: 3rem;
+  position: relative; overflow: hidden;
+  border: 1px solid rgba(139,26,26,0.3);
+}
+.about-card-circle {
+  position: absolute; top: -60px; right: -60px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,26,26,0.3) 0%, transparent 70%);
+}
+.about-card-pig { font-size: 4rem; margin-bottom: 1rem; display: block; }
+.about-card h3 { font-family: 'Abril Fatface', serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 0.8rem; }
+.about-card p { font-size: 0.82rem; color: rgba(245,237,224,0.6); line-height: 1.8; }
+.about-card-tags { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag {
+  background: rgba(139,26,26,0.25); border: 1px solid rgba(139,26,26,0.4);
+  color: var(--tan2); border-radius: 100px;
+  padding: 0.3rem 0.9rem; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em;
+}
+
+/* Floating badge */
+.about-badge {
+  position: absolute; bottom: -1rem; left: -1rem;
+  background: var(--tan); border-radius: 16px; padding: 1.2rem 1.5rem;
+  box-shadow: 0 8px 30px rgba(196,150,90,0.4);
+}
+.about-badge-num { font-family: 'Abril Fatface', serif; font-size: 2.2rem; color: var(--black); display: block; line-height: 1; }
+.about-badge-label { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(15,5,5,0.6); }
+
+/* ── MENUS ── */
+.menus {
+  padding: 5rem 4rem 8rem;
+  background: var(--black);
+  position: relative; overflow: hidden;
+}
+.menus::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,26,26,0.2) 0%, transparent 70%);
+}
+
+.menus-header { max-width: 1280px; margin: 0 auto 3.5rem; }
+.menus-eyebrow { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.4em; text-transform: uppercase; color: var(--tan); margin-bottom: 0.8rem; }
+.menus-title { font-family: 'Abril Fatface', serif; font-size: clamp(2.2rem, 5vw, 4rem); color: var(--cream); line-height: 1; }
+.menus-title span { color: var(--red3); }
+
+.menus-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+.menu-card {
+  background: rgba(245,237,224,0.04); border: 1px solid rgba(139,26,26,0.25);
+  border-radius: 16px; padding: 3rem; text-decoration: none; color: inherit;
+  display: block; position: relative; overflow: hidden;
+  transition: background 0.35s, border-color 0.35s, transform 0.25s;
+}
+.menu-card:hover { background: rgba(139,26,26,0.12); border-color: var(--red); transform: translateY(-4px); }
+
+.menu-card-emoji {
+  font-size: 3.5rem; display: block; margin-bottom: 1.5rem;
+  transition: transform 0.3s;
+}
+.menu-card:hover .menu-card-emoji { transform: scale(1.2) rotate(-8deg); }
+
+.menu-card-num {
+  position: absolute; top: 1.5rem; right: 2rem;
+  font-family: 'Abril Fatface', serif; font-size: 5rem; color: rgba(245,237,224,0.05); line-height: 1;
+  transition: color 0.35s;
+}
+.menu-card:hover .menu-card-num { color: rgba(139,26,26,0.15); }
+
+.menu-card h3 { font-family: 'Abril Fatface', serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 0.7rem; }
+.menu-card p { font-size: 0.82rem; color: rgba(245,237,224,0.55); line-height: 1.7; margin-bottom: 2rem; }
+
+.menu-card-arrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.65rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--tan2); transition: gap 0.25s;
+}
+.menu-card:hover .menu-card-arrow { gap: 1rem; }
+
+/* ── LOCATIONS ── */
+.locations { padding: 7rem 4rem; max-width: 1280px; margin: 0 auto; }
+
+.locations-top { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+
+.loc-eyebrow { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.4em; text-transform: uppercase; color: var(--red); margin-bottom: 0.8rem; }
+.loc-title { font-family: 'Abril Fatface', serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; margin-bottom: 2rem; }
+
+.loc-card {
+  background: var(--black); border-radius: 16px; padding: 2rem;
+  border: 1px solid rgba(139,26,26,0.25); margin-bottom: 1rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.loc-card-icon {
+  width: 2.5rem; height: 2.5rem; min-width: 2.5rem;
+  background: var(--red); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.loc-card-body h4 { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); margin-bottom: 0.4rem; }
+.loc-card-body p { font-size: 0.78rem; color: rgba(245,237,224,0.55); line-height: 1.7; }
+.loc-card-body a { color: rgba(245,237,224,0.55); text-decoration: none; }
+.loc-card-body a:hover { color: var(--tan2); }
+
+/* Hours panel */
+.hours-panel {
+  background: var(--black); border-radius: 20px; padding: 2.5rem;
+  border: 1px solid rgba(139,26,26,0.3); position: sticky; top: 6rem;
+}
+.hours-eyebrow { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.38em; text-transform: uppercase; color: var(--tan); margin-bottom: 1.8rem; }
+.hour-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid rgba(245,237,224,0.07);
+}
+.hour-row:last-of-type { border-bottom: none; }
+.hour-days { font-size: 0.75rem; color: rgba(245,237,224,0.5); font-weight: 600; }
+.hour-time { font-family: 'Abril Fatface', serif; font-size: 1.05rem; color: var(--cream); }
+.hours-cta { margin-top: 2rem; }
+
+/* ── DELIVERY ── */
+.delivery {
+  background: var(--red);
+  padding: 6rem 4rem;
+  position: relative; overflow: hidden;
+}
+.delivery::before {
+  content: '🐷';
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  font-size: 14rem; opacity: 0.07; line-height: 1;
+}
+.delivery-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.delivery-eyebrow { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(245,237,224,0.7); margin-bottom: 1rem; }
+.delivery h2 { font-family: 'Abril Fatface', serif; font-size: clamp(2rem, 4vw, 3.5rem); color: var(--cream); line-height: 1.05; margin-bottom: 1.5rem; }
+.delivery p { font-size: 0.88rem; color: rgba(245,237,224,0.75); line-height: 1.8; margin-bottom: 2rem; }
+.delivery-steps { display: flex; flex-direction: column; gap: 0; }
+.delivery-step {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.2rem 0; border-bottom: 1px solid rgba(245,237,224,0.15);
+}
+.delivery-step:last-child { border-bottom: none; }
+.step-n { font-family: 'Abril Fatface', serif; font-size: 2.2rem; color: var(--tan2); line-height: 1; min-width: 2.5rem; }
+.step-body h4 { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); margin-bottom: 0.3rem; }
+.step-body p { font-size: 0.75rem; color: rgba(245,237,224,0.65); line-height: 1.6; }
+
+/* ── CONTACT STRIP ── */
+.contact-strip {
+  background: var(--black); padding: 3rem 4rem;
+  border-top: 3px solid var(--red);
+}
+.contact-strip-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+}
+.contact-info { display: flex; flex-direction: column; gap: 0.4rem; }
+.contact-info a {
+  color: rgba(245,237,224,0.55); text-decoration: none; font-size: 0.82rem;
+  font-weight: 600; transition: color 0.2s;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.contact-info a:hover { color: var(--tan2); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); border-top: 1px solid rgba(139,26,26,0.25);
+  padding: 2.5rem 4rem;
+}
+.footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+}
+.footer-logo { display: flex; align-items: center; gap: 0.7rem; }
+.footer-logo-pig { font-size: 1.5rem; }
+.footer-brand-text strong { display: block; font-family: 'Abril Fatface', serif; font-size: 1rem; color: var(--cream); }
+.footer-brand-text small { font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--tan); font-weight: 700; }
+.footer-social { display: flex; gap: 0.8rem; }
+.footer-social a {
+  width: 2.2rem; height: 2.2rem; background: rgba(245,237,224,0.07);
+  border: 1px solid rgba(139,26,26,0.3); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(245,237,224,0.4); text-decoration: none; font-size: 0.68rem; font-weight: 800;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.footer-social a:hover { background: var(--red); color: var(--cream); border-color: var(--red); }
+.footer-copy { font-size: 0.58rem; letter-spacing: 0.15em; color: rgba(245,237,224,0.2); text-transform: uppercase; }
+
+/* ── WA FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  display: flex; align-items: center; gap: 0.7rem;
+  background: #25D366; color: #fff; text-decoration: none;
+  padding: 0.75rem 1.4rem 0.75rem 1rem; border-radius: 100px;
+  font-family: 'Nunito', sans-serif; font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+.wa-float svg { width: 1.3rem; height: 1.3rem; flex-shrink: 0; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { min-height: 40vh; }
+  .hero-left { padding: 4rem 1.5rem 3rem; }
+  .about, .locations-top, .delivery-inner, .menus-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about, .menus, .locations, .delivery, .contact-strip, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-pig">🐷</div>
+    <div class="nav-brand">
+      <span>Hacienda</span>
+      <strong>Las Colinas</strong>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#ubicaciones">Ubicaciones</a></li>
+    <li><a href="#envios">Envíos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">🐷 Procesado por DIPRO</div>
+    <h1>
+      Hacienda
+      <span class="accent">Las Colinas</span>
+    </h1>
+    <p class="hero-sub">La carne de cerdo más fresca y de mayor calidad en Honduras. Cortes importados y nacionales directamente a tu mesa.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-solid">Ver Menú 🥩</a>
+      <a href="#ubicaciones" class="btn-outline">Nuestras tiendas</a>
+    </div>
+    <div class="hero-pills">
+      <span class="pill"><strong>1</strong> Sucursal</span>
+      <span class="pill"><strong>100%</strong> Cobertura nacional</span>
+      <span class="pill"><strong>24h</strong> Entrega</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-glow"></div>
+    <div class="big-pig-wrap">
+      <svg viewBox="0 0 420 420" width="82%" xmlns="http://www.w3.org/2000/svg">
+        <!-- outer glow ring -->
+        <circle cx="210" cy="210" r="195" fill="none" stroke="rgba(139,26,26,0.2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="210" cy="210" r="170" fill="none" stroke="rgba(196,150,90,0.12)" stroke-width="1"/>
+        <!-- body -->
+        <ellipse cx="210" cy="238" rx="118" ry="96" fill="#C4965A"/>
+        <!-- belly highlight -->
+        <ellipse cx="210" cy="255" rx="80" ry="60" fill="#D4A96A" opacity=".65"/>
+        <!-- head -->
+        <circle cx="210" cy="148" r="72" fill="#C4965A"/>
+        <!-- inner head sheen -->
+        <ellipse cx="195" cy="130" rx="28" ry="20" fill="rgba(255,255,255,0.08)"/>
+        <!-- snout -->
+        <ellipse cx="210" cy="178" rx="30" ry="22" fill="#B5845A"/>
+        <ellipse cx="210" cy="178" rx="22" ry="15" fill="#A07040" opacity=".5"/>
+        <circle cx="200" cy="177" r="7" fill="#6B3A20" opacity=".55"/>
+        <circle cx="220" cy="177" r="7" fill="#6B3A20" opacity=".55"/>
+        <!-- eyes -->
+        <circle cx="188" cy="140" r="10" fill="#1a0808"/>
+        <circle cx="232" cy="140" r="10" fill="#1a0808"/>
+        <circle cx="191" cy="137" r="3.5" fill="rgba(255,255,255,0.8)"/>
+        <circle cx="235" cy="137" r="3.5" fill="rgba(255,255,255,0.8)"/>
+        <!-- cheek blush -->
+        <ellipse cx="175" cy="160" rx="14" ry="8" fill="rgba(180,60,60,0.25)"/>
+        <ellipse cx="245" cy="160" rx="14" ry="8" fill="rgba(180,60,60,0.25)"/>
+        <!-- ears -->
+        <ellipse cx="160" cy="112" rx="24" ry="32" fill="#B5845A" transform="rotate(-22 160 112)"/>
+        <ellipse cx="160" cy="112" rx="14" ry="20" fill="#E8A07A" opacity=".5" transform="rotate(-22 160 112)"/>
+        <ellipse cx="260" cy="112" rx="24" ry="32" fill="#B5845A" transform="rotate(22 260 112)"/>
+        <ellipse cx="260" cy="112" rx="14" ry="20" fill="#E8A07A" opacity=".5" transform="rotate(22 260 112)"/>
+        <!-- chef hat -->
+        <rect x="185" y="62" width="50" height="28" rx="4" fill="#fdf6ee" opacity=".92"/>
+        <ellipse cx="210" cy="62" rx="32" ry="16" fill="#fdf6ee" opacity=".92"/>
+        <ellipse cx="210" cy="48" rx="22" ry="26" fill="#fdf6ee" opacity=".92"/>
+        <!-- hat band red -->
+        <rect x="185" y="74" width="50" height="6" rx="2" fill="#8b1a1a" opacity=".7"/>
+        <!-- legs -->
+        <rect x="148" y="305" width="30" height="44" rx="12" fill="#B5845A"/>
+        <rect x="186" y="313" width="30" height="38" rx="12" fill="#B5845A"/>
+        <rect x="212" y="313" width="30" height="38" rx="12" fill="#B5845A"/>
+        <rect x="250" y="305" width="30" height="44" rx="12" fill="#B5845A"/>
+        <!-- hooves -->
+        <rect x="148" y="338" width="30" height="16" rx="8" fill="#7A4A28"/>
+        <rect x="186" y="344" width="30" height="12" rx="6" fill="#7A4A28"/>
+        <rect x="212" y="344" width="30" height="12" rx="6" fill="#7A4A28"/>
+        <rect x="250" y="338" width="30" height="16" rx="8" fill="#7A4A28"/>
+        <!-- tail curl -->
+        <path d="M330 218 Q368 185 355 155 Q342 125 365 105" stroke="#B5845A" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M330 218 Q368 185 355 155 Q342 125 365 105" stroke="#D4A96A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+        <!-- sparkles -->
+        <text x="72" y="175" font-size="22" fill="rgba(196,150,90,0.6)">✦</text>
+        <text x="330" y="260" font-size="16" fill="rgba(196,150,90,0.45)">✦</text>
+        <text x="145" y="378" font-size="12" fill="rgba(196,150,90,0.35)">✦</text>
+        <text x="310" y="92" font-size="10" fill="rgba(196,150,90,0.3)">✦</text>
+        <!-- cut labels -->
+        <line x1="135" y1="238" x2="55" y2="275" stroke="rgba(196,150,90,0.5)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="8" y="273" font-size="9.5" fill="rgba(245,237,224,0.7)" font-family="'Nunito',sans-serif" font-weight="800" letter-spacing="1">COSTILLA</text>
+        <line x1="210" y1="170" x2="370" y2="112" stroke="rgba(196,150,90,0.5)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="374" y="116" font-size="9.5" fill="rgba(245,237,224,0.7)" font-family="'Nunito',sans-serif" font-weight="800" letter-spacing="1">LOMO</text>
+        <line x1="268" y1="252" x2="368" y2="285" stroke="rgba(196,150,90,0.5)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="372" y="289" font-size="9.5" fill="rgba(245,237,224,0.7)" font-family="'Nunito',sans-serif" font-weight="800" letter-spacing="1">PERNIL</text>
+        <line x1="185" y1="320" x2="68" y2="355" stroke="rgba(196,150,90,0.5)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="8" y="359" font-size="9.5" fill="rgba(245,237,224,0.7)" font-family="'Nunito',sans-serif" font-weight="800" letter-spacing="1">TOCINO</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Carne de cerdo premium <span class="marquee-sep">🐷</span></span>
+    <span class="marquee-item">Cortes importados <span class="marquee-sep">🥩</span></span>
+    <span class="marquee-item">Envíos nacionales <span class="marquee-sep">🚚</span></span>
+    <span class="marquee-item">Procesado por DIPRO <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Tegucigalpa, Honduras <span class="marquee-sep">📍</span></span>
+    <span class="marquee-item">Calidad garantizada <span class="marquee-sep">🐷</span></span>
+    <span class="marquee-item">Carne de cerdo premium <span class="marquee-sep">🥩</span></span>
+    <span class="marquee-item">Cortes importados <span class="marquee-sep">🚚</span></span>
+    <span class="marquee-item">Envíos nacionales <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Procesado por DIPRO <span class="marquee-sep">📍</span></span>
+    <span class="marquee-item">Tegucigalpa, Honduras <span class="marquee-sep">🐷</span></span>
+    <span class="marquee-item">Calidad garantizada <span class="marquee-sep">🥩</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="reveal">
+    <p class="about-label">Quiénes somos</p>
+    <h2>La carnicería más <em>dinámica</em> del país</h2>
+    <p>Somos pioneros en variedad de cortes de cerdo importados de alta suavidad y carnes nacionales de valiosa calidad. Nuestro compromiso hace que tu experiencia sea inolvidable.</p>
+    <p>Cada pieza pasa por rigurosos controles de calidad para garantizar frescura y sabor inigualables directamente a tu hogar.</p>
+    <div class="about-feats">
+      <div class="feat-box">
+        <div class="feat-box-icon">🏆</div>
+        <h4>Calidad garantizada</h4>
+        <p>Selección rigurosa de cada corte.</p>
+      </div>
+      <div class="feat-box">
+        <div class="feat-box-icon">🚚</div>
+        <h4>Entrega 24h</h4>
+        <p>A la puerta de tu casa.</p>
+      </div>
+      <div class="feat-box">
+        <div class="feat-box-icon">📍</div>
+        <h4>Tegucigalpa</h4>
+        <p>Aldea las casitas.</p>
+      </div>
+      <div class="feat-box">
+        <div class="feat-box-icon">❄️</div>
+        <h4>100% fresco</h4>
+        <p>Sin conservantes artificiales.</p>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual reveal" style="transition-delay:.18s">
+    <div class="about-card">
+      <div class="about-card-circle"></div>
+      <span class="about-card-pig">🐷</span>
+      <h3>Del campo a tu mesa</h3>
+      <p>En Hacienda Las Colinas encontrarás nuestro menú de box disponibles en el mes, productos importados y nacionales en todas nuestras tiendas.</p>
+      <div class="about-card-tags">
+        <span class="tag">Costilla</span>
+        <span class="tag">Pernil</span>
+        <span class="tag">Chorizo</span>
+        <span class="tag">Filete</span>
+        <span class="tag">Box del mes</span>
+        <span class="tag">Tocino</span>
+      </div>
+    </div>
+    <div class="about-badge">
+      <span class="about-badge-num">24h</span>
+      <span class="about-badge-label">Entrega a domicilio</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENUS -->
+<section class="menus" id="menu">
+  <div class="menus-header reveal">
+    <p class="menus-eyebrow">Selecciona</p>
+    <h2 class="menus-title">Nuestros <span>Menús</span></h2>
+  </div>
+  <div class="menus-grid">
+    <a href="menu-box.html" class="menu-card reveal">
+      <div class="menu-card-num">01</div>
+      <span class="menu-card-emoji">📦</span>
+      <h3>Menú de Box</h3>
+      <p>Nuestras promociones del mes, armadas y listas. Sin complicaciones, escoges y te llega.</p>
+      <span class="menu-card-arrow">Ver box del mes →</span>
+    </a>
+    <a href="menu-productos.html" class="menu-card reveal" style="transition-delay:.15s">
+      <div class="menu-card-num">02</div>
+      <span class="menu-card-emoji">🥩</span>
+      <h3>Menú de Productos</h3>
+      <p>Selección completa de cortes de cerdo importados y nacionales disponibles en tienda.</p>
+      <span class="menu-card-arrow">Ver productos →</span>
+    </a>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations" id="ubicaciones">
+  <div class="locations-top">
+    <div class="reveal">
+      <p class="loc-eyebrow">📍 Encuéntranos</p>
+      <h2 class="loc-title">Ubicación &amp; Horarios</h2>
+      <div class="loc-card">
+        <div class="loc-card-icon">📍</div>
+        <div class="loc-card-body">
+          <h4>Tegucigalpa</h4>
+          <p>Aldea las casitas, calle hacia la Mayan School</p>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-card-icon">📲</div>
+        <div class="loc-card-body">
+          <h4>Pedidos</h4>
+          <p><a href="https://wa.me/50489973353">8997-3353</a></p>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-card-icon">✉️</div>
+        <div class="loc-card-body">
+          <h4>Correo</h4>
+          <p><a href="mailto:ventas@haciendalascolinas.net">ventas@haciendalascolinas.net</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="hours-panel reveal" style="transition-delay:.2s">
+      <p class="hours-eyebrow">🕐 Horarios de atención</p>
+      <div class="hour-row">
+        <span class="hour-days">Lunes — Viernes</span>
+        <span class="hour-time">7:00 – 17:00</span>
+      </div>
+      <div class="hour-row">
+        <span class="hour-days">Sábado</span>
+        <span class="hour-time">8:00 – 14:30</span>
+      </div>
+      <div class="hours-cta">
+        <a href="https://wa.me/50489973353" target="_blank" class="btn-solid" style="width:100%;justify-content:center;text-decoration:none;border-radius:12px;">Contactar por WhatsApp 💬</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery" id="envios">
+  <div class="delivery-inner">
+    <div class="reveal">
+      <p class="delivery-eyebrow">Envíos nacionales</p>
+      <h2>Tu pedido llega hasta tu puerta 🚚</h2>
+      <p>Cubrimos casi el 100% del país. Tu pedido llegará fresco en aproximadamente 24 horas.</p>
+      <a href="https://wa.me/50489973353" target="_blank" class="btn-solid" style="background:var(--cream);color:var(--red);text-decoration:none;">Hacer mi pedido 🐷</a>
+    </div>
+    <div class="delivery-steps reveal" style="transition-delay:.2s">
+      <div class="delivery-step">
+        <span class="step-n">1</span>
+        <div class="step-body"><h4>Escríbenos por WhatsApp</h4><p>Contáctanos con los productos que deseas.</p></div>
+      </div>
+      <div class="delivery-step">
+        <span class="step-n">2</span>
+        <div class="step-body"><h4>Elige tu box o productos</h4><p>Selecciona del menú o productos individuales.</p></div>
+      </div>
+      <div class="delivery-step">
+        <span class="step-n">3</span>
+        <div class="step-body"><h4>Paga de forma segura</h4><p>Cancela mediante nuestro botón de pago en línea.</p></div>
+      </div>
+      <div class="delivery-step">
+        <span class="step-n">4</span>
+        <div class="step-body"><h4>Recibe en ~24 horas</h4><p>Tu pedido llega fresco directo a tu puerta.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="contact-strip-inner">
+    <div class="footer-logo">
+      <span class="footer-logo-pig">🐷</span>
+      <div class="footer-brand-text">
+        <strong>Las Colinas</strong>
+        <small>Procesado por DIPRO</small>
+      </div>
+    </div>
+    <div class="contact-info">
+      <a href="mailto:ventas@haciendalascolinas.net">✉️ ventas@haciendalascolinas.net</a>
+      <a href="https://wa.me/50489973353" target="_blank">📲 8997-3353</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/people/Hacienda-Las-Colinas/61558515255641/" target="_blank">FB</a>
+      <a href="https://www.instagram.com/haciendalascolinashn/" target="_blank">IG</a>
+      <a href="https://www.tiktok.com/@haciendalascolinashn" target="_blank">TT</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2025 Hacienda Las Colinas — Procesado por DIPRO</span>
+    <span class="footer-copy">Hecho con 🐷 en Honduras</span>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/50489973353" target="_blank" class="wa-float">
+  <svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5C9.65 4.5 4.5 9.65 4.5 16c0 2.18.6 4.23 1.64 5.99L4.5 27.5l5.7-1.62A11.46 11.46 0 0 0 16 27.5c6.35 0 11.5-5.15 11.5-11.5S22.35 4.5 16 4.5Zm5.72 16.4c-.24.67-1.38 1.28-1.88 1.34-.47.06-1.07.08-1.72-.11-.4-.12-.9-.28-1.55-.55-2.72-1.18-4.5-3.9-4.63-4.08-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.52-.33.7-.33.17 0 .35 0 .5.01.16.01.38-.06.59.45.22.52.74 1.81.8 1.94.07.13.11.28.02.45-.08.17-.13.28-.26.43-.13.15-.27.34-.39.45-.13.12-.26.25-.11.49.15.24.66 1.09 1.42 1.76.98.87 1.8 1.14 2.05 1.27.25.13.39.11.53-.06.15-.17.62-.72.79-.97.17-.25.33-.21.56-.12.22.08 1.41.67 1.65.79.24.12.4.18.46.28.06.1.06.57-.18 1.24Z" fill="#fff"/></svg>
+  Contacto
+</a>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }});
+  }, {threshold: 0.1});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
